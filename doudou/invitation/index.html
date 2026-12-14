@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Doudou · Ta moitié t’invite</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .code { font: 700 40px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: .15em; text-align: center; margin: 32px 0 8px; }
+  .button { display: block; text-align: center; background: #D52458; color: #fff; text-decoration: none; font-weight: 600; border-radius: 28px; padding: 16px; margin: 28px 0 12px; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker"><a href="/doudou/">Doudou</a></p>
+  <h1>Ta moitié t’invite sur Doudou ♡</h1>
+  <p class="lead">Doudou, ce sont de petites attentions à deux : mots doux, photos, gestes, jeux.</p>
+  <p class="code" id="code"></p>
+  <p class="muted center" id="hint">Le code est valable 7 jours.</p>
+  <a class="button" id="open" href="duo://rejoindre">Ouvrir Doudou</a>
+  <p class="muted center">Pas encore l’app ? Installe-la, connecte-toi, choisis « Ma moitié m’a envoyé un code » et entre le code ci-dessus.</p>
+</main>
+<script>
+  // Le code arrive dans l'adresse (?code=H7K9M2). On n'en garde que les lettres et chiffres.
+  var code = (new URLSearchParams(location.search).get('code') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
+  var link = 'duo://rejoindre' + (code ? '?code=' + code : '');
+  document.getElementById('open').href = link;
+  if (code) {
+    document.getElementById('code').textContent = code;
+    // Si l'app est installée, elle s'ouvre directement sur le code.
+    location.href = link;
+  } else {
+    document.getElementById('hint').textContent = 'Demande le code à ta moitié : il est dans son message.';
+  }
+</script>
+</body>
+</html>
